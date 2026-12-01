@@ -3,19 +3,44 @@
 app.py - Application web (Streamlit) : ordonnancement de l'atelier de tapioca (flow shop à 9 machines)
 
 Lancer en local :   streamlit run app.py
-Les calculs viennent de flowshop_core.py (le code du notebook ProjetRO, nettoyé).
+Les calculs viennent de flowshop_core.py 
 """
 import pandas as pd
 import streamlit as st
 
 import flowshop_core as fc
 
-st.set_page_config(page_title="Atelier de tapioca – Ordonnancement", page_icon="🏭", layout="wide")
-st.title("🏭 Atelier de tapioca – Ordonnancement flow shop")
+st.set_page_config(page_title="Ordonnancement-Atelier de production", page_icon="🏭", layout="wide")
+import base64
+
+with open("img2.webp", "rb") as image_file:
+    encoded_image = base64.b64encode(image_file.read()).decode()
+
+st.markdown(f"""
+<style>
+
+[data-testid="stAppViewContainer"] {{
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+        url("data:image/jpeg;base64,{encoded_image}");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}}
+
+[data-testid="stHeader"] {{
+    background: transparent;
+}}
+
+</style>
+""", unsafe_allow_html=True)
+st.title("🏭 Atelier de production de tapioca – Ordonnancement flow shop")
 st.caption("9 machines · durées en heures · méthodes : Palmer, CDS, NEH, optimum exact")
 
-NOMS = ["Épluchage-lavage", "Râpage", "Pressage", "Cuisson-granulation",
-        "M5", "Coloration", "Séchage", "Emballage", "Étiquetage"]
+NOMS = ["Épluchage" ,"lavage", "Râpage", "Pressage", "Cuisson-granulation",
+         "Coloration", "Séchage", "Emballage", "Étiquetage"]
 
 # ------------------------------------------------------------------ 1. POSTES ET FORMATS
 st.header("1. Postes et formats")
