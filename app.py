@@ -25,7 +25,7 @@ st.markdown(f"""
 
 [data-testid="stAppViewContainer"] {{
     background-image: 
-        linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+        linear-gradient(rgba(0,0,0,0.90), rgba(0,0,0,0.90)),
         url("data:image/jpeg;base64,{encoded_image}");
 
     background-size: cover;
@@ -40,8 +40,6 @@ st.markdown(f"""
 
 </style>
 """, unsafe_allow_html=True)
-st.title("🏭 Atelier de production de tapioca – Ordonnancement flow shop")
-st.caption("9 machines · durées en heures · méthodes : Palmer, CDS, NEH, optimum exact")
 def titre_section(num, texte, sous_titre=""):
     """Titre de section : badge bleu numéroté + titre + phrase d'explication."""
     st.markdown(
