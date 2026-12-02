@@ -25,7 +25,7 @@ st.markdown(f"""
 
 [data-testid="stAppViewContainer"] {{
     background-image: 
-        linear-gradient(rgba(0,0,0,0.90), rgba(0,0,0,0.90)),
+        linear-gradient(rgba(0,0,0,0.50), rgba(0,0,0,0.50)),
         url("data:image/jpeg;base64,{encoded_image}");
 
     background-size: cover;
